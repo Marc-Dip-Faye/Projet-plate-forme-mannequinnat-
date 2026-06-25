@@ -1,0 +1,198 @@
+/* =============================================
+   RENDEZ-VOUS.CSS
+   ============================================= */
+
+.agenda-container {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.agenda-container::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--or), transparent);
+    border-radius: 2px;
+}
+
+.timeline-day {
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.day-header {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--or);
+    margin-bottom: 1rem;
+    margin-left: -2.8rem;
+    background: var(--bg-dark);
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 171, 106, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.day-header::before {
+    content: '';
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    background: var(--or);
+    border-radius: 50%;
+    border: 2px solid var(--bg-dark);
+}
+
+.day-events {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-left: 1rem;
+}
+
+.rdv-event-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--or);
+    border-radius: 8px;
+    padding: 1.2rem;
+    display: flex;
+    gap: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.rdv-event-card:hover {
+    transform: translateX(5px);
+    border-color: rgba(212, 171, 106, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.rdv-time {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--texte);
+    min-width: 60px;
+    padding-top: 0.2rem;
+}
+
+.rdv-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.rdv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.rdv-model {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.model-initials {
+    width: 40px;
+    height: 40px;
+    background: rgba(212, 171, 106, 0.15);
+    color: var(--or);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 1px solid rgba(212, 171, 106, 0.3);
+}
+
+.rdv-model h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texte);
+    margin: 0 0 0.2rem 0;
+}
+
+.rdv-casting {
+    font-size: 0.8rem;
+    color: var(--texte-muted);
+}
+
+.status-pill-rdv {
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.rdv-details {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--texte-muted);
+}
+
+.type-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.rdv-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+}
+
+.btn-rdv {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--texte-muted);
+}
+
+.btn-rdv:hover { transform: translateY(-1px); }
+.btn-confirm { border-color: #4ADE80; color: #4ADE80; }
+.btn-confirm:hover { background: rgba(74, 222, 128, 0.1); }
+.btn-reschedule { border-color: #60A5FA; color: #60A5FA; }
+.btn-reschedule:hover { background: rgba(96, 165, 250, 0.1); }
+.btn-cancel { border-color: #F87171; color: #F87171; }
+.btn-cancel:hover { background: rgba(248, 113, 113, 0.1); }
+
+.rdv-cancelled-msg {
+    font-size: 0.8rem;
+    color: #F87171;
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .agenda-container { padding-left: 1rem; }
+    .agenda-container::before { left: 0.5rem; }
+    .day-header { margin-left: 0; padding-left: 1.5rem; }
+    .rdv-event-card { flex-direction: column; gap: 0.8rem; }
+    .rdv-actions { flex-wrap: wrap; }
+}

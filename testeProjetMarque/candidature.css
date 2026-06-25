@@ -1,0 +1,97 @@
+/* =============================================
+   CANDIDATURES.CSS
+   ============================================= */
+
+.candidature-row {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    transition: all 0.3s ease;
+}
+
+.candidature-row:hover {
+    border-color: rgba(212, 171, 106, 0.4);
+    background: rgba(20, 20, 20, 0.8);
+}
+
+.col-model {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.model-avatar-sm {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+}
+
+.model-info-sm h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--texte);
+    margin: 0 0 0.2rem 0;
+}
+
+.model-info-sm span {
+    font-size: 0.8rem;
+    color: var(--texte-muted);
+}
+
+.col-casting { flex: 2; }
+.casting-name { font-size: 0.9rem; font-weight: 500; color: var(--texte); margin-bottom: 0.2rem; }
+.cand-date { font-size: 0.75rem; color: var(--texte-muted); }
+
+.col-status-cand { flex: 1; text-align: center; }
+.status-pill-cand {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+    min-width: 100px;
+}
+
+.col-actions-cand { 
+    flex: 1; 
+    display: flex; 
+    justify-content: flex-end; 
+    gap: 0.5rem; 
+}
+
+.btn-action-cand {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--texte-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-action-cand:hover { transform: translateY(-2px); }
+.btn-view:hover { border-color: var(--or); color: var(--or); background: rgba(212, 171, 106, 0.1); }
+.btn-accept:hover { border-color: #4ADE80; color: #4ADE80; background: rgba(74, 222, 128, 0.1); }
+.btn-reject:hover { border-color: #F87171; color: #F87171; background: rgba(248, 113, 113, 0.1); }
+
+.btn-disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .candidature-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .col-actions-cand { width: 100%; justify-content: space-between; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+    .col-status-cand { text-align: left; }
+}

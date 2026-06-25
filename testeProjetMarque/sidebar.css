@@ -1,0 +1,126 @@
+/* =============================================
+   SIDEBAR.CSS
+   ============================================= */
+
+.brand-sidebar {
+    width: 280px;
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    flex-shrink: 0;
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+}
+
+.profile-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--or-metal);
+    color: var(--bg-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.profile-info h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--texte);
+}
+
+.profile-info span {
+    font-size: 0.75rem;
+    color: var(--texte-muted);
+    letter-spacing: 0.05em;
+}
+
+.sidebar-nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.nav-category {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--texte-muted);
+    margin: 1.2rem 0 0.5rem 0.8rem;
+    font-weight: 600;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: var(--texte-muted);
+    font-size: 0.85rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    background-color: var(--bg-hover);
+    color: var(--texte);
+}
+
+.nav-link.active {
+    background-color: rgba(212, 171, 106, 0.1);
+    color: var(--or);
+}
+
+.nav-link-left {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--texte-muted);
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.nav-link.active .badge {
+    background: var(--or);
+    color: var(--bg-dark);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.logout-link {
+    color: var(--danger) !important;
+}
+
+.logout-link:hover {
+    background-color: rgba(224, 80, 80, 0.1) !important;
+    color: #ff6b6b !important;
+}

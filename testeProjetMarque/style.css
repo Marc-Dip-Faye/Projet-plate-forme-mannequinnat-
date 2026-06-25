@@ -1,0 +1,167 @@
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-surface: #141414;
+    --bg-hover: #1e1e1e;
+    --or: #D4AB6A;
+    --or-metal: linear-gradient(135deg, #8A6A2E 0%, #D4AB6A 50%, #B8924A 100%);
+    --texte: #f0ebe0;
+    --texte-muted: #888888;
+    --border: rgba(255, 255, 255, 0.06);
+    --danger: #E05050;
+    --success: #4ADE80;
+    --warning: #FACC15;
+    --font-sans: 'Helvetica Neue', Arial, sans-serif;
+    --font-serif: 'Georgia', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--texte);
+    font-family: var(--font-sans);
+    height: 100vh;
+}
+
+/* --- LAYOUT GLOBAL (Interface Marque) --- */
+.brand-layout {
+    display: flex;
+    height: 100vh;
+}
+
+.brand-content {
+    flex: 1;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    overflow-y: auto;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.content-header h1 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.header-subtitle {
+    font-size: 0.85rem;
+    color: var(--texte-muted);
+    margin-top: 0.3rem;
+    font-weight: 400;
+}
+
+/* --- BOUTON NOUVEAU CASTING (Commun) --- */
+.btn-new-casting {
+    background: var(--or-metal);
+    color: #0a0a0a;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 171, 106, 0.2);
+}
+
+.btn-new-casting:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 171, 106, 0.4);
+    filter: brightness(1.1);
+}
+
+/* --- STATS SUMMARY (Commun) --- */
+.stats-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.stat-box:hover { transform: translateY(-2px); border-color: rgba(212, 171, 106, 0.3); }
+
+.stat-box-value {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--or);
+    margin-bottom: 0.3rem;
+}
+
+.stat-box-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texte-muted);
+}
+
+/* --- CONTROLS BAR (Commun) --- */
+.controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.search-castings {
+    display: flex;
+    align-items: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    width: 300px;
+    transition: border-color 0.3s;
+}
+
+.search-castings:focus-within { border-color: var(--or); }
+.search-castings input {
+    background: transparent; border: none; color: var(--texte);
+    font-size: 0.85rem; outline: none; width: 100%; margin-left: 0.5rem;
+}
+.search-castings svg { color: var(--texte-muted); }
+
+.filter-tabs {
+    display: flex;
+    background: var(--bg-surface);
+    border-radius: 8px;
+    padding: 0.3rem;
+    border: 1px solid var(--border);
+}
+
+.filter-tab {
+    background: transparent; border: none; color: var(--texte-muted);
+    padding: 0.5rem 1.2rem; border-radius: 6px; font-size: 0.8rem;
+    font-weight: 500; cursor: pointer; transition: all 0.3s;
+}
+
+.filter-tab:hover { color: var(--texte); }
+.filter-tab.active {
+    background: var(--or); color: var(--bg-dark); font-weight: 600;
+}

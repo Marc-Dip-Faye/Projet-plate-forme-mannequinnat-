@@ -1,0 +1,185 @@
+/* =============================================
+   BUDGET.CSS
+   ============================================= */
+
+.budget-metrics-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.metric-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.main-budget-card {
+    background: linear-gradient(145deg, rgba(20, 20, 20, 0.9), rgba(30, 30, 30, 0.9));
+    border: 1px solid rgba(212, 171, 106, 0.2);
+}
+
+.highlight-card {
+    border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texte-muted);
+    margin-bottom: 0.5rem;
+}
+
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--texte);
+    margin-bottom: 0.5rem;
+}
+
+.gold-text { color: var(--or); }
+
+.metric-trend {
+    font-size: 0.8rem;
+    color: #4ADE80;
+    margin-bottom: 1rem;
+}
+
+.budget-mini-progress {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.mini-progress-fill {
+    height: 100%;
+    background: var(--or-metal);
+    border-radius: 3px;
+    transition: width 1s ease-out;
+}
+
+.metric-subtext { font-size: 0.75rem; color: var(--texte-muted); }
+
+.budget-charts-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-card, .categories-card, .transactions-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texte);
+    margin: 0 0 1.5rem 0;
+}
+
+.chart-container {
+    height: 300px;
+    width: 100%;
+}
+
+.budget-cat-item { margin-bottom: 1.5rem; }
+.budget-cat-item:last-child { margin-bottom: 0; }
+
+.budget-cat-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    color: var(--texte);
+}
+
+.budget-cat-amount { font-weight: 600; color: var(--or); }
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.3rem;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.budget-cat-percent { font-size: 0.7rem; color: var(--texte-muted); }
+
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.view-all-link {
+    font-size: 0.8rem;
+    color: var(--or);
+    text-decoration: none;
+    font-weight: 500;
+}
+.view-all-link:hover { text-decoration: underline; }
+
+.transaction-row {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+}
+
+.transaction-row:last-child { border-bottom: none; }
+.transaction-row:hover { background: rgba(255, 255, 255, 0.02); margin: 0 -1.5rem; padding: 1rem 1.5rem; }
+
+.trans-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.trans-credit { background: rgba(74, 222, 128, 0.1); }
+.trans-debit { background: rgba(248, 113, 113, 0.1); }
+
+.trans-info { flex: 1; }
+.trans-desc { font-size: 0.9rem; font-weight: 500; color: var(--texte); margin-bottom: 0.2rem; }
+.trans-meta { font-size: 0.75rem; color: var(--texte-muted); }
+
+.trans-amount { font-size: 1rem; font-weight: 700; }
+.amount-credit { color: #4ADE80; }
+.amount-debit { color: var(--texte); }
+
+@media (max-width: 1024px) {
+    .budget-metrics-grid { grid-template-columns: 1fr 1fr; }
+    .budget-charts-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .budget-metrics-grid { grid-template-columns: 1fr; }
+}

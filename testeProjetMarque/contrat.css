@@ -1,0 +1,167 @@
+/* =============================================
+   CONTRATS.CSS
+   ============================================= */
+
+.contracts-grid-cool {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.contract-card-cool {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.contract-card-cool::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--or), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.contract-card-cool:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 171, 106, 0.3);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(212, 171, 106, 0.1);
+}
+
+.contract-card-cool:hover::before { opacity: 1; }
+
+.card-header-cool {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.card-icon-cool {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-badge-cool {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.status-dot-cool {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.card-body-cool { flex: 1; }
+
+.contract-title-cool {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--texte);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.3;
+}
+
+.contract-model-cool {
+    font-size: 0.85rem;
+    color: var(--texte-muted);
+    margin: 0 0 1rem 0;
+}
+
+.contract-model-cool span {
+    color: var(--or);
+    font-weight: 500;
+}
+
+.contract-dates-cool {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--texte-muted);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    width: fit-content;
+}
+
+.contract-dates-cool .arrow { color: var(--or); }
+
+.card-footer-cool {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.contract-amount-cool {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--texte);
+    font-family: var(--font-serif, serif);
+}
+
+.btn-sign-cool, .btn-download-cool {
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-sign-cool {
+    background: var(--or-metal);
+    color: #0a0a0a;
+    box-shadow: 0 4px 15px rgba(212, 171, 106, 0.3);
+}
+
+.btn-sign-cool:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 171, 106, 0.5);
+}
+
+.btn-download-cool {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--texte-muted);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-download-cool:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--texte);
+}
+
+@media (max-width: 768px) {
+    .contracts-grid-cool { grid-template-columns: 1fr; }
+}
